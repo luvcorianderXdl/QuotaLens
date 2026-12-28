@@ -133,7 +133,8 @@ struct Layout {
     }
     func applicationDidFinishLaunching(_ notification:Notification){
         if let b=item.button {
-            let image=NSImage(systemSymbolName:"gauge.with.dots.needle.67percent",accessibilityDescription:"QuotaLens")
+            let symbol=NSImage(systemSymbolName:"gauge.with.dots.needle.67percent",accessibilityDescription:"QuotaLens")
+            let image=symbol?.withSymbolConfiguration(.init(pointSize:16,weight:.regular))
             image?.isTemplate=true
             b.image=image
             b.imagePosition = .imageOnly
